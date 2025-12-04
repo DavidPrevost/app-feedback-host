@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{APP_NAME}} - Feedback</title>
+    <link rel="stylesheet" href="/templates/wrapper.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Device Simulator -->
+        <div class="device-section">
+            <div class="phone-frame">
+                <div class="phone-inner">
+                    <!-- Status Bar -->
+                    <div class="status-bar">
+                        <div class="status-left">
+                            <span id="statusTime">9:41</span>
+                        </div>
+                        <div class="dynamic-island">
+                            <div class="island-camera"></div>
+                            <div class="island-sensor"></div>
+                        </div>
+                        <div class="status-right">
+                            <div class="signal-bars">
+                                <div class="signal-bar"></div>
+                                <div class="signal-bar"></div>
+                                <div class="signal-bar"></div>
+                                <div class="signal-bar"></div>
+                            </div>
+                            <div class="battery">
+                                <div class="battery-body">
+                                    <div class="battery-fill"></div>
+                                </div>
+                                <div class="battery-cap"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- App Content -->
+                    <div class="app-viewport">
+                        <iframe
+                            id="appFrame"
+                            src="/{{APP_NAME}}/app/"
+                            title="{{APP_NAME}}"
+                            allow="clipboard-read; clipboard-write"
+                        ></iframe>
+                    </div>
+
+                    <!-- Home Indicator -->
+                    <div class="home-indicator">
+                        <div class="home-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="device-label">
+                <div class="dot"></div>
+                <span>{{APP_NAME}}</span>
+            </div>
+        </div>
+
+        <!-- Feedback Panel -->
+        <div class="feedback-section">
+            <div class="feedback-panel">
+                <div class="panel-header">
+                    <h1>Feedback</h1>
+                    <p>Report issues, share suggestions, or tell us what's working well.</p>
+                </div>
+
+                <div class="panel-body">
+                    <!-- Current Screen -->
+                    <div class="data-field">
+                        <div class="field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                                <path d="M8 21h8M12 17v4"/>
+                            </svg>
+                            Current Screen
+                        </div>
+                        <div class="field-value" id="currentScreen">Waiting for app...</div>
+                    </div>
+
+                    <!-- Click Trail -->
+                    <div class="data-field" id="clicksGroup" style="display: none;">
+                        <div class="field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/>
+                            </svg>
+                            Recent Actions
+                        </div>
+                        <div class="click-trail" id="clicksList"></div>
+                    </div>
+
+                    <!-- Feedback Input -->
+                    <form id="feedbackForm" class="feedback-form">
+                        <label class="form-label">Your Feedback</label>
+                        <textarea
+                            id="feedbackText"
+                            class="form-textarea"
+                            placeholder="Describe what you observed, any issues encountered, or suggestions for improvement..."
+                            required
+                        ></textarea>
+
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            <span class="btn-text">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                                </svg>
+                                Submit Feedback
+                            </span>
+                            <span class="btn-loading" style="display: none;">
+                                <svg class="spinner" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="60" stroke-linecap="round"/>
+                                </svg>
+                                Sending...
+                            </span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="panel-footer">
+                    <div class="footer-stat" id="feedbackCount">
+                        <span class="count">0</span> entries collected
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div class="success-toast" id="successMessage">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 6L9 17l-5-5"/>
+        </svg>
+        <span>Feedback submitted successfully</span>
+    </div>
+
+    <!-- Error Toast -->
+    <div class="error-toast" id="errorMessage">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v4M12 16h.01"/>
+        </svg>
+        <span id="errorText">Something went wrong. Please try again.</span>
+    </div>
+
+    <script>
+        // App name injected by server
+        const APP_NAME = '{{APP_NAME}}';
+    </script>
+    <script src="/templates/wrapper.js"></script>
+</body>
+</html>

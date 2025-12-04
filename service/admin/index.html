@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Feedback Host - Admin</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="logo">Feedback Host</h1>
+                <span class="logo-badge">Admin</span>
+            </div>
+
+            <nav class="nav">
+                <div class="nav-section">
+                    <h3 class="nav-title">Apps</h3>
+                    <ul class="app-list" id="appList">
+                        <li class="app-item loading">Loading apps...</li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="refresh-btn" id="refreshApps">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 4v6h6M23 20v-6h-6"/>
+                        <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/>
+                    </svg>
+                    Refresh
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState">
+                <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                    <path d="M9 14l2 2 4-4"/>
+                </svg>
+                <h2>Select an App</h2>
+                <p>Choose an app from the sidebar to view its feedback.</p>
+            </div>
+
+            <!-- Feedback View -->
+            <div class="feedback-view" id="feedbackView" style="display: none;">
+                <header class="content-header">
+                    <div class="header-info">
+                        <h2 class="app-name" id="selectedAppName">App Name</h2>
+                        <span class="feedback-count" id="feedbackCountHeader">0 feedback items</span>
+                    </div>
+                    <div class="header-actions">
+                        <button class="action-btn export-btn" id="exportCSV">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                            </svg>
+                            Export CSV
+                        </button>
+                        <button class="action-btn export-btn" id="exportJSON">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                            </svg>
+                            Export JSON
+                        </button>
+                        <button class="action-btn danger-btn" id="resetFeedback">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                            </svg>
+                            Reset All
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Filters -->
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="screenFilter">Filter by screen:</label>
+                        <select id="screenFilter" class="filter-select">
+                            <option value="">All screens</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="sortOrder">Sort by:</label>
+                        <select id="sortOrder" class="filter-select">
+                            <option value="newest">Newest first</option>
+                            <option value="oldest">Oldest first</option>
+                            <option value="screen">Screen name</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Feedback List -->
+                <div class="feedback-list" id="feedbackList">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Reset Confirmation Modal -->
+    <div class="modal-overlay" id="resetModal" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Reset Feedback</h3>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete all feedback for <strong id="resetAppName"></strong>?</p>
+                <p class="warning">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel-btn" id="cancelReset">Cancel</button>
+                <button class="modal-btn confirm-btn" id="confirmReset">Delete All</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
